@@ -27,20 +27,20 @@ order: each one is reviewed before the next starts.
 
 Nothing here blocks Step 2.
 
-- [ ] **Coolify: secrets "Available during build"** — switch every secret to runtime only
+- [x] **Coolify: secrets "Available during build"** — switch every secret to runtime only
       (`JWT_SECRET`, `JWT_REFRESH_SECRET`, `COOKIE_SECRET`, `SESSION_SECRET`, `MONGO_URI`, the S3
       keys). Build-time variables become Docker build args and can end up in image layers or build
       cache. Nothing in the Dockerfiles needs them (`npm ci` + `tsc` only).
-- [ ] **`.dockerignore`** — add `**/.env.*`, so a future `server/.env.production` cannot be baked
+- [x] **`.dockerignore`** — add `**/.env.*`, so a future `server/.env.production` cannot be baked
       into an image. `build` and `.cache` are still root-only patterns too.
-- [ ] **Local `server/.env`** — clear `TRUSTED_PROXIES=`. It still holds three stale AWS addresses;
+- [x] **Local `server/.env`** — clear `TRUSTED_PROXIES=`. It still holds three stale AWS addresses;
       locally nothing sits in front of the server.
-- [ ] **Test account** — sign out all of `foo123@mail.com`'s sessions (or delete the account).
+- [x] **Test account** — sign out all of `foo123@mail.com`'s sessions (or delete the account).
       Its password was typed in plain text earlier.
-- [ ] *(optional)* **Direct-LAN spoof test** — from the laptop, run the `--resolve
+- [x] *(optional)* **Direct-LAN spoof test** — from the laptop, run the `--resolve
       api-chat-app.zura156.xyz:443:192.168.0.100` curl test; the session must show the laptop's
       `192.168.0.x`, never the forged `203.0.113.77`.
-- [ ] *(optional)* Bump the `@angular/build`, `@angular/cli` (`^22.0.7`) and `@angular/cdk`
+- [x] *(optional)* Bump the `@angular/build`, `@angular/cli` (`^22.0.7`) and `@angular/cdk`
       (`^22.0.5`) ranges in `package.json` to match what the lockfile already resolves (22.2.x).
 
 ### Production proxy setup (for reference — done)
